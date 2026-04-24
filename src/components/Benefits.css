@@ -1,0 +1,167 @@
+/* ── Benefits Section ── */
+.benefits {
+  background: var(--black-2);
+  position: relative;
+  overflow: hidden;
+}
+.benefits::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(200,16,46,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(200,16,46,0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none;
+}
+
+.section-label {
+  text-align: center;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 8px;
+}
+.benefits h2, .testimonials h2, .pricing h2, .faq h2 {
+  text-align: center;
+  margin-bottom: 48px;
+}
+
+/* ── Mobile: horizontal scroll carousel ── */
+.benefits-grid {
+  display: flex;
+  flex-direction: row;
+  gap: 16px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 12px;
+  /* Hide scrollbar but keep scroll */
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.benefits-grid::-webkit-scrollbar {
+  display: none;
+}
+
+/* ── Desktop: switch back to grid ── */
+@media (min-width: 900px) {
+  .benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 20px;
+    overflow-x: unset;
+    scroll-snap-type: unset;
+    padding-bottom: 0;
+  }
+}
+
+/* Scroll hint — only visible on mobile */
+.benefits-scroll-hint {
+  display: flex;
+  justify-content: center;
+  margin-top: 8px;
+  font-size: 0.75rem;
+  color: var(--white-50);
+  letter-spacing: 1px;
+}
+@media (min-width: 900px) {
+  .benefits-scroll-hint { display: none; }
+}
+
+.benefit-card {
+  background: var(--black-3);
+  border: 1px solid rgba(201,162,39,0.12);
+  border-radius: var(--radius-lg);
+  padding: 28px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 12px;
+  transition: var(--transition);
+  position: relative;
+  overflow: hidden;
+  cursor: default;
+  /* Mobile: fixed width so cards show partially */
+  flex-shrink: 0;
+  width: 200px;
+  scroll-snap-align: start;
+}
+@media (min-width: 480px) {
+  .benefit-card { width: 220px; }
+}
+@media (min-width: 900px) {
+  .benefit-card {
+    width: auto;
+    flex-shrink: 1;
+    scroll-snap-align: unset;
+  }
+}
+
+.benefit-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--red), var(--gold));
+  transform: scaleX(0);
+  transition: var(--transition);
+}
+.benefit-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(201,162,39,0.3);
+  box-shadow: 0 20px 50px rgba(0,0,0,0.3), var(--shadow-gold);
+}
+.benefit-card:hover::before {
+  transform: scaleX(1);
+}
+
+.benefit-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: linear-gradient(135deg, var(--red), var(--red-dark));
+  padding: 8px 16px;
+  border-radius: 8px;
+  min-width: 64px;
+}
+.stat-value {
+  font-family: var(--font-heading);
+  font-size: 1.6rem;
+  line-height: 1;
+  color: var(--white);
+}
+.stat-label {
+  font-size: 0.6rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: rgba(255,255,255,0.7);
+}
+
+.benefit-icon-wrap {
+  color: var(--gold);
+  background: rgba(201,162,39,0.1);
+  padding: 12px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.benefit-title {
+  font-family: var(--font-heading);
+  font-size: 1.3rem;
+  color: var(--white);
+  letter-spacing: 0.5px;
+}
+
+.benefit-desc {
+  font-size: 0.85rem;
+  color: var(--white-50);
+  line-height: 1.6;
+}

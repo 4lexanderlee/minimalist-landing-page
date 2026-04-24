@@ -1,0 +1,59 @@
+/* ── Sticky WhatsApp CTA (Mobile) ── */
+.sticky-wa {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 999;
+  padding: 12px 16px;
+  background: linear-gradient(to top, rgba(13,13,13,0.98) 0%, rgba(13,13,13,0.85) 100%);
+  backdrop-filter: blur(12px);
+  border-top: 1px solid rgba(37,211,102,0.2);
+}
+@media (min-width: 768px) {
+  .sticky-wa { display: none; }
+}
+.sticky-wa-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  padding: 14px;
+  background: linear-gradient(135deg, #25d366 0%, #128c7e 100%);
+  border-radius: 12px;
+  color: var(--white);
+  font-weight: 700;
+  font-size: 1rem;
+  transition: var(--transition);
+  text-decoration: none;
+  box-shadow: 0 4px 20px rgba(37,211,102,0.35);
+  transform-origin: center;
+}
+.sticky-wa-btn:hover {
+  filter: brightness(1.1);
+  transform: translateY(-1px);
+}
+
+/* ── Ring / Shake animation ── */
+@keyframes wa-ring {
+  0%   { transform: translateX(0) rotate(0deg); }
+  10%  { transform: translateX(-4px) rotate(-4deg); }
+  20%  { transform: translateX(4px) rotate(4deg); }
+  30%  { transform: translateX(-4px) rotate(-3deg); }
+  40%  { transform: translateX(4px) rotate(3deg); }
+  50%  { transform: translateX(-3px) rotate(-2deg); }
+  60%  { transform: translateX(3px) rotate(2deg); }
+  70%  { transform: translateX(-2px) rotate(-1deg); }
+  80%  { transform: translateX(2px) rotate(1deg); }
+  90%  { transform: translateX(0) rotate(0deg); }
+  100% { transform: translateX(0) rotate(0deg); }
+}
+@keyframes wa-glow-pulse {
+  0%, 100% { box-shadow: 0 4px 20px rgba(37,211,102,0.35); }
+  50%       { box-shadow: 0 4px 35px rgba(37,211,102,0.75), 0 0 0 6px rgba(37,211,102,0.15); }
+}
+
+.sticky-wa-ring {
+  animation: wa-ring 0.6s ease-in-out, wa-glow-pulse 0.6s ease-in-out;
+}
